@@ -33,3 +33,13 @@ a{text-decoration:none}
 .zg-faq details[open] summary::after{content:"\2212"}
 .zg-faq details p{margin:0;padding:0 18px 18px;color:#b4beb8}
 .zg-fab:hover{filter:brightness(1.08)}
+
+/* Borang: teks input mesti nampak (latar putih, teks gelap) */
+#hubungi input,#hubungi textarea{color:#0a0f0c;caret-color:#0a0f0c}
+#hubungi input::placeholder,#hubungi textarea::placeholder{color:#7a857f}
+
+/* FAQ: transisi buka/tutup */
+.zg-faq details{overflow:hidden;transition:border-color .25s}
+.zg-faq details[open]{border-color:#2f5a3d}
+.zg-faq summary::after{transition:transform .3s}
+.zg-faq details[open] summary::after{content:"\2212"}
