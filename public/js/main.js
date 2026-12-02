@@ -67,4 +67,53 @@
       openIt(d);
     });
   });
+
+  // Animasi muncul bila skrol ke bawah.
+  var root = document.documentElement;
+  var secs = ['proses', 'kenapa', 'servis', 'info', 'faq', 'hubungi'].map(function (id) { return document.getElementById(id); });
+  var faqEl = document.getElementById('faq');
+  if (faqEl && faqEl.nextElementSibling) secs.splice(5, 0, faqEl.nextElementSibling); // jalur CTA
+  var targets = [];
+  secs.forEach(function (sec) {
+    if (!sec) return;
+    Array.prototype.forEach.call(sec.children, function (c) {
+      var kids = getComputedStyle(c).display === 'grid' && c.children.length > 1 && c.id !== 'proses' ? c.children : [c];
+      Array.prototype.forEach.call(kids, function (k, i) {
+        k.classList.add('zg-rv');
+        k.style.setProperty('--d', Math.min(i, 5) * 0.09 + 's');
+        targets.push(k);
+      });
+    });
+  });
+  if ('IntersectionObserver' in window && !reduce) {
+    root.classList.add('zg-js');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('zg-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function (t) { io.observe(t); });
+  }
+
+  // Butang ke atas.
+  var top = document.createElement('button');
+  top.className = 'zg-top';
+  top.type = 'button';
+  top.setAttribute('aria-label', 'Kembali ke atas');
+  top.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(top);
+  top.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      top.classList.toggle('zg-show', window.scrollY > 400);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();

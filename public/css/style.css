@@ -43,3 +43,13 @@ a{text-decoration:none}
 .zg-faq details[open]{border-color:#2f5a3d}
 .zg-faq summary::after{transition:transform .3s}
 .zg-faq details[open] summary::after{content:"\2212"}
+
+/* Animasi muncul bila skrol */
+.zg-js .zg-rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.zg-js .zg-rv.zg-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.zg-js .zg-rv{opacity:1;transform:none;transition:none}}
+
+/* Butang ke atas */
+.zg-top{position:fixed;right:16px;bottom:84px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:#0e2316;color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:49;box-shadow:0 6px 18px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.zg-top.zg-show{opacity:1;transform:none;pointer-events:auto}
+.zg-top:hover{background:#15341f}
